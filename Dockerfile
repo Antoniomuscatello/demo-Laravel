@@ -28,6 +28,9 @@ RUN apt-get update \
 COPY . ./
 COPY --from=vendor /app/vendor /app/vendor
 COPY --from=assets /app/public/build /app/public/build
+COPY scripts/render-start.sh /usr/local/bin/render-start.sh
+
+RUN chmod +x /usr/local/bin/render-start.sh
 
 RUN chown -R www-data:www-data /app/storage /app/bootstrap/cache
 
@@ -37,4 +40,4 @@ ENV APP_ENV=production \
 
 EXPOSE 10000
 
-CMD ["sh", "-c", "php -S 0.0.0.0:${PORT:-10000} -t public public/index.php"]
+CMD ["/usr/local/bin/render-start.sh"]
